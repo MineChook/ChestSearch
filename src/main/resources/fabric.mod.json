@@ -13,9 +13,6 @@
     "client": [
       "site.minechook.chestsearch.client.ChestSearchClient"
     ],
-    "main": [
-      "site.minechook.chestsearch.ChestSearch"
-    ],
     "modmenu": [
       "site.minechook.chestsearch.client.ChestSearchModMenuApiImpl"
     ]
