@@ -14,7 +14,7 @@
       "site.minechook.chestsearch.client.ChestSearchClient"
     ],
     "modmenu": [
-      "site.minechook.chestsearch.client.ChestSearchModMenuApiImpl"
+      "site.minechook.chestsearch.client.SettingsMenu"
     ]
   },
   "mixins": [
