@@ -4,6 +4,7 @@
   "package": "site.minechook.chestsearch.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "HandledScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

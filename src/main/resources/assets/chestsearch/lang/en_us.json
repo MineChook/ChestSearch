@@ -1,0 +1,10 @@
+{
+  "key.category.chestsearch.general": "Chest Search",
+  "key.chestsearch.focus_search": "Focus Search Bar",
+
+  "chestsearch.midnightconfig.title": "Chest Search Config",
+  "chestsearch.midnightconfig.enabled": "Enabled",
+  "chestsearch.midnightconfig.exitImmediately": "Exit Immediately",
+  "chestsearch.midnightconfig.colour": "Colour",
+  "chestsearch.midnightconfig.opacity": "Opacity"
+}

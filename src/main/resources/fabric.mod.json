@@ -12,25 +12,15 @@
   "entrypoints": {
     "client": [
       "site.minechook.chestsearch.client.ChestSearchClient"
-    ],
-    "main": [
-      "site.minechook.chestsearch.ChestSearch"
-    ],
-    "modmenu": [
-      "site.minechook.chestsearch.client.ChestSearchModMenuApiImpl"
     ]
   },
   "mixins": [
-    "chestsearch.mixins.json",
-    {
-      "config": "chestsearch.client.mixins.json",
-      "environment": "client"
-    }
+    "chestsearch.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=${loader_version}",
+    "fabricloader": ">=${loader}",
     "fabric-api": "*",
-    "minecraft": ">=${minecraft_version}"
+    "minecraft": "${minecraft}"
   },
   "custom": {
     "modmenu": {
