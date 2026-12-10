@@ -2,7 +2,7 @@
 mod.id = "chestsearch"
 mod.name = "Chest Search"
 mod.group = "site.minechook"
-mod.version = "1.2.5"
+mod.version = "2.0.0"
 
 deps.fabric_loader = "0.20.1"
 loomx.loom_version = "1.19-SNAPSHOT"
