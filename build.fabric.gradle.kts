@@ -51,6 +51,7 @@ dependencies {
     implementation("com.terraformersmc:modmenu:${sc.properties["deps.modmenu"]}")
     val midnightlib = "eu.midnightdust:midnightlib:${sc.properties["deps.midnightlib"]}"
     modImplementation(midnightlib)
+    include(midnightlib)
 
     modLocalRuntime("maven.modrinth:irenehotwire:${sc.properties["deps.hotwire"]}")
 }

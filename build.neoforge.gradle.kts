@@ -30,8 +30,15 @@ repositories {
 }
 
 dependencies {
-    val midnightlib = "eu.midnightdust:midnightlib:${sc.properties["deps.midnightlib"]}"
+    val midnightlibVersion = sc.properties["deps.midnightlib"]
+    val midnightlib = "eu.midnightdust:midnightlib:$midnightlibVersion"
     implementation(midnightlib)
+    jarJar(midnightlib) {
+        version {
+            strictly("[$midnightlibVersion]")
+            prefer(midnightlibVersion)
+        }
+    }
 }
 
 neoForge {
