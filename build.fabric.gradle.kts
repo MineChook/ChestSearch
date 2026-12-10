@@ -46,6 +46,7 @@ dependencies {
 
     // Use `mod{dependency type}` even on 26.1+ - loom-back-compat converts them
     modImplementation("net.fabricmc:fabric-loader:${sc.properties["deps.fabric_loader"]}")
+    modImplementation("net.fabricmc.fabric-api:fabric-api:${sc.properties["deps.fabric_api"]}")
 
     implementation("com.terraformersmc:modmenu:${sc.properties["deps.modmenu"]}")
     val midnightlib = "eu.midnightdust:midnightlib:${sc.properties["deps.midnightlib"]}"

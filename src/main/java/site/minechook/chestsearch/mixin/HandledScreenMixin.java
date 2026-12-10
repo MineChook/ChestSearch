@@ -23,6 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import site.minechook.chestsearch.client.ChestSearchClient;
 import net.minecraft.client.input.KeyEvent;
+import site.minechook.chestsearch.client.SettingsMenu;
 
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
@@ -67,7 +68,7 @@ public class HandledScreenMixin {
     @Inject(method = "extractContents", at = @At("TAIL"))
     public void onRender(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float deltaTicks, CallbackInfo ci) {
 
-        if (!ChestSearchClient.enabled) return;
+        if (!SettingsMenu.enabled) return;
 
         if (!isChestScreen()) return;
 
@@ -85,7 +86,7 @@ public class HandledScreenMixin {
         if (item.isEmpty()) return;
 
         if (item.getHoverName().getString().toLowerCase().contains(searchField.getValue().toLowerCase())) {
-            graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, ChestSearchClient.color);
+            graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, SettingsMenu.colour);
             return;
         }
 
@@ -96,7 +97,7 @@ public class HandledScreenMixin {
                     .toLowerCase();
 
             if (enchantName.contains(searchField.getValue().toLowerCase())) {
-                graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, ChestSearchClient.color);
+                graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, SettingsMenu.colour);
                 return;
             }
         }
@@ -108,7 +109,7 @@ public class HandledScreenMixin {
                     .toLowerCase();
 
             if (enchantName.contains(searchField.getValue().toLowerCase())) {
-                graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, ChestSearchClient.color);
+                graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, SettingsMenu.colour);
                 return;
             }
         }
@@ -116,16 +117,16 @@ public class HandledScreenMixin {
 
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     public void onKeyPressed(final KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
-        if (!isChestScreen() || !ChestSearchClient.enabled || searchField == null) return;
+        if (!isChestScreen() || !SettingsMenu.enabled || searchField == null) return;
 
         AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
-        if (ChestSearchClient.FOCUS_SEARCH_KEY.matches(event)) {
+        if (ChestSearchClient.getKeyMapping().matches(event)) {
             ExecutorService executor = Executors.newSingleThreadExecutor();
             Future<Boolean> future = executor.submit(focusBox);
             cir.setReturnValue(true);
         } else if (searchField.isFocused()) {
             if (event.isEscape()) {
-                if (!ChestSearchClient.exitImmediately) {
+                if (!SettingsMenu.exitImmediately) {
                     screen.setFocused(null);
                 }
                 else {
@@ -139,7 +140,7 @@ public class HandledScreenMixin {
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
     public void onMouseClicked(final MouseButtonEvent event, final boolean doubleClick, CallbackInfoReturnable<Boolean> cir) {
-        if (!isChestScreen() || !ChestSearchClient.enabled || searchField == null) return;
+        if (!isChestScreen() || !SettingsMenu.enabled || searchField == null) return;
 
         AbstractContainerScreen<?> screen = (AbstractContainerScreen<?>) (Object) this;
         if (event.x() > searchField.getX() && event.x() < searchField.getX() + searchField.getWidth() && event.y() > searchField.getY() && event.y() < searchField.getY() + searchField.getHeight()) {

@@ -8,5 +8,5 @@ public class SettingsMenu extends MidnightConfig {
     @Comment(category = MAIN, centered = true) public static Comment title;
     @Entry(category = MAIN) public static boolean enabled = true;
     @Entry(category = MAIN) public static boolean exitImmediately = false;
-    @Entry(category = MAIN, isColor = true) public static int color = 0x506EEB85;
+    @Entry(category = MAIN, isColor = true) public static int colour = 0x506EEB85;
 }

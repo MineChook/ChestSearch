@@ -1,4 +1,4 @@
-stonecutter active "26.3-fabric"
+stonecutter active "26.3-neoforge"
 
 // See https://stonecutter.kikugie.dev/wiki/config/params
 stonecutter parameters {
@@ -18,14 +18,4 @@ stonecutter parameters {
     swaps["minecraft"] = "\"${current.version}\";"
     constants["release"] = properties["mod.id"] != "template"
     targets["fapi"] = properties.getOrNull("deps.fabric_api") ?: "0"
-
-    replacements {
-        string(current.parsed >= "1.21.11") {
-            replace("ResourceLocation", "Identifier")
-        }
-
-        string(current.parsed >= "26.1") {
-            replace("classTweaker v2 named", "classTweaker v2 official")
-        }
-    }
 }
