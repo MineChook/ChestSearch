@@ -7,34 +7,36 @@ import net.minecraft.resources.Identifier;
 
 //? if fabric {
 
-/*import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 
-*///?} else {
+//?} else {
 
-import net.neoforged.api.distmarker.Dist;
+/*import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.javafmlmod.FMLModContainer;
 import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.Lazy;
 
-//?}
+*///?}
 
 //? if neoforge {
-@Mod(value = "chestsearch", dist = Dist.CLIENT)
-//?}
+/*@Mod(value = "chestsearch", dist = Dist.CLIENT)
+*///?}
 public class ChestSearchClient //? if fabric {
-        /*implements ClientModInitializer
-*///? }
+        implements ClientModInitializer
+//? }
 {
     //Common
     private static final KeyMapping.Category chestSearchCategory = new KeyMapping.Category(Identifier.fromNamespaceAndPath("chestsearch", "general"));
 
     //? if fabric {
 
-    /*// Fabric Specifics
+    // Fabric Specifics
     public static final KeyMapping FOCUS_SEARCH_KEY_MAPPING = KeyMappingHelper.registerKeyMapping(new KeyMapping(
             "key.chestsearch.focus_search",
             InputConstants.UNKNOWN.getValue(),
@@ -50,11 +52,11 @@ public class ChestSearchClient //? if fabric {
         return FOCUS_SEARCH_KEY_MAPPING;
     }
 
-    *///?} else {
+    //?} else {
 
 
 
-    // NeoForge Specifics
+    /*// NeoForge Specifics
     public static final Lazy<KeyMapping> FOCUS_SEARCH_KEY_MAPPING = Lazy.of(() -> new KeyMapping(
             "key.chestsearch.focus_search",
             InputConstants.UNKNOWN.getValue(),
@@ -62,18 +64,23 @@ public class ChestSearchClient //? if fabric {
     ));
 
     public ChestSearchClient(FMLModContainer container, IEventBus modBus, Dist dist) {
-        MidnightConfig.register("chestsearch", SettingsMenu.class);
+        if (dist == Dist.CLIENT) {
+            MidnightConfig.register("chestsearch", SettingsMenu.class);
+        }
     }
 
-    @SubscribeEvent
-    public static void registerBindings(RegisterKeyMappingsEvent event) {
-        event.registerCategory(chestSearchCategory);
-        event.register(FOCUS_SEARCH_KEY_MAPPING.get());
+    @EventBusSubscriber(value = Dist.CLIENT, modid = "chestsearch")
+    public static class KeyMappingsClass {
+        @SubscribeEvent
+        public static void registerBindings(RegisterKeyMappingsEvent event) {
+            event.registerCategory(chestSearchCategory);
+            event.register(FOCUS_SEARCH_KEY_MAPPING.get());
+        }
     }
 
     public static KeyMapping getKeyMapping() {
         return FOCUS_SEARCH_KEY_MAPPING.get();
     }
 
-    //? }
+    *///? }
 }
