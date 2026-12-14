@@ -58,11 +58,11 @@ mod.mc_releases = ["26.4"]
 [fabric."26.4"]
 mod.mc_compat = "~26.4"
 deps.fabric_api = "0.169.3+26.4"
-deps.midnightlib = "1.10.0+26.3-fabric"
+deps.midnightlib = "1.10.0+26.4-fabric"
 deps.modmenu = "22.0.0-rc.1"
 deps.hotwire = "0.9.7.6-beta.2+mc26.1-26.4"
 
 [neoforge."26.4"]
 mod.mc_compat = "[26.4]"
 deps.neo_loader = "26.4.0.4-beta"
-deps.midnightlib = "1.10.0+26.3-neoforge"
+deps.midnightlib = "1.10.0+26.4-neoforge"
