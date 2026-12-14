@@ -7,13 +7,10 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.client.gui.screens.inventory.ShulkerBoxScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.core.Holder;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.enchantment.Enchantment;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -23,6 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import site.minechook.chestsearch.client.ChestSearchClient;
 import net.minecraft.client.input.KeyEvent;
+import site.minechook.chestsearch.client.DrawingContentsAndSlots;
 import site.minechook.chestsearch.client.SettingsMenu;
 
 import java.awt.*;
@@ -35,12 +33,17 @@ import java.util.concurrent.Future;
 @Mixin(value = AbstractContainerScreen.class, priority = 101)
 public class HandledScreenMixin {
 
+    @Final
     @Shadow
     protected int imageWidth;
     @Shadow
     protected int leftPos;
     @Shadow
     protected int topPos;
+
+    @Final
+    @Shadow
+    protected AbstractContainerMenu menu;
 
     @Unique
     EditBox chestSearch$searchField;
@@ -53,7 +56,7 @@ public class HandledScreenMixin {
     };
 
     @Unique
-    private int chestSearch$getHighlightColor() {
+    private int chestSearch$getHighlightcolour() {
         return (int) Long.decode(SettingsMenu.colour).longValue();
     }
 
@@ -71,58 +74,30 @@ public class HandledScreenMixin {
         chestSearch$searchField.setVisible(true);
     }
 
+    //? if >=26.4 {
     @Inject(method = "extractContents", at = @At("TAIL"))
-    public void onRender(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float deltaTicks, CallbackInfo ci) {
+    public void onExtractContents(final GuiGraphicsExtractor graphics, CallbackInfo ci) throws Exception {
+        DrawingContentsAndSlots.onExtractContents(graphics, graphics.mouseX(), graphics.mouseY(), graphics.deltaTracker().getRealtimeDeltaTicks(), chestSearch$searchField, leftPos, imageWidth, topPos, this::chestSearch$isNotChestScreen, ci);
+    }
 
-        if (!SettingsMenu.enabled) return;
+    @Inject(method = "extractSlots", at = @At("TAIL"))
+    public void onExtractSlots(final GuiGraphicsExtractor graphics, CallbackInfo ci) throws Exception {
+        for (final Slot slot : menu.slots) {
+            DrawingContentsAndSlots.onExtractSlot(graphics, slot, leftPos, topPos, chestSearch$searchField, this::chestSearch$getHighlightcolour, ci);
+        }
+    }
 
-        if (chestSearch$isNotChestScreen()) return;
-
-        chestSearch$searchField.setX(this.leftPos + this.imageWidth - chestSearch$searchField.getWidth() - 4);
-        chestSearch$searchField.setY(this.topPos + chestSearch$searchField.getHeight() - 14);
-
-        chestSearch$searchField.extractWidgetRenderState(graphics, mouseX, mouseY, deltaTicks);
+    //? } else  {
+    /*@Inject(method = "extractContents", at = @At("TAIL"))
+    public void onExtractContents(final GuiGraphicsExtractor graphics, final int mouseX, final int mouseY, final float deltaTicks, CallbackInfo ci) throws Exception {
+        DrawingContentsAndSlots.onExtractContents(graphics, mouseX, mouseY, deltaTicks, chestSearch$searchField, leftPos, imageWidth, topPos, this::chestSearch$isNotChestScreen, ci);
     }
 
     @Inject(method = "extractSlot", at = @At("TAIL"))
-    public void onExtractSlot(final GuiGraphicsExtractor graphics, final Slot slot, final int mouseX, final int mouseY, CallbackInfo ci) {
-        if (chestSearch$searchField.getValue().isEmpty()) return;
-        ItemStack item = slot.getItem();
-
-        if (item.isEmpty()) return;
-
-        int highlightColor = chestSearch$getHighlightColor();
-        highlightColor = (highlightColor & 0x00FFFFFF) | ((SettingsMenu.opacity & 0xFF) << 24);
-
-        if (item.getHoverName().getString().toLowerCase().contains(chestSearch$searchField.getValue().toLowerCase())) {
-            graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, highlightColor);
-            return;
-        }
-
-        ItemEnchantments enchantments = item.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY);
-        for (Holder<Enchantment> enchantmentHolder : enchantments.keySet()) {
-            String enchantName = Enchantment.getFullname(enchantmentHolder, enchantments.getLevel(enchantmentHolder))
-                    .getString()
-                    .toLowerCase();
-
-            if (enchantName.contains(chestSearch$searchField.getValue().toLowerCase())) {
-                graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, highlightColor);
-                return;
-            }
-        }
-
-        ItemEnchantments bookEnchantments = item.getOrDefault(DataComponents.STORED_ENCHANTMENTS, ItemEnchantments.EMPTY);
-        for (Holder<Enchantment> enchantmentHolder : bookEnchantments.keySet()) {
-            String enchantName = Enchantment.getFullname(enchantmentHolder, bookEnchantments.getLevel(enchantmentHolder))
-                    .getString()
-                    .toLowerCase();
-
-            if (enchantName.contains(chestSearch$searchField.getValue().toLowerCase())) {
-                graphics.fill(slot.x, slot.y, slot.x + 16, slot.y + 16, highlightColor);
-                return;
-            }
-        }
+    public void onExtractSlot(final GuiGraphicsExtractor graphics, final Slot slot, final int mouseX, final int mouseY, CallbackInfo ci) throws Exception {
+        DrawingContentsAndSlots.onExtractSlot(graphics, slot, leftPos, topPos, chestSearch$searchField, this::chestSearch$getHighlightcolour, ci);
     }
+    *///? }
 
     @Inject(method = "keyPressed", at = @At("HEAD"), cancellable = true)
     public void onKeyPressed(final KeyEvent event, CallbackInfoReturnable<Boolean> cir) {
