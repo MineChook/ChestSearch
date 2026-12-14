@@ -2,7 +2,7 @@
 mod.id = "chestsearch"
 mod.name = "Chest Search"
 mod.group = "site.minechook"
-mod.version = "2.0.0"
+mod.version = "2.0.1"
 mod.description = "A mod that helps you search for items in chests!"
 mod.authors = "Lead: MineChook, Contributors: deanxbox"
 mod.license = "MIT"
