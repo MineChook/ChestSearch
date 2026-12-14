@@ -1,4 +1,4 @@
-license = "CC0-1.0"
+license = "${license}"
 
 modLoader="javafml"
 loaderVersion="[1,)"
@@ -7,12 +7,12 @@ loaderVersion="[1,)"
 modId = "${id}"
 displayName = "${name}"
 version = "${version}"
-authors = "Me!"
-description = "This is an example description! Tell everyone what your mod is about!"
+authors = "${authors}"
+description = "${description}"
 
-logoFile = "assets/chestsearch/icon.png"
-#displayURL = "..."
-#issueTrackerUrl = "..."
+iconFile = "assets/chestsearch/icon.png"
+displayURL = "https://github.com/MineChook/ChestSearch"
+issueTrackerUrl = "https://github.com/MineChook/ChestSearch/issues"
 
 [[mixins]]
 config = "chestsearch.mixins.json"

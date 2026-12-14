@@ -3,10 +3,10 @@
   "id": "chestsearch",
   "version": "${version}",
   "name": "ChestSearch",
-  "description": "",
-  "authors": ["Minechook"],
+  "description": "${description}",
+  "authors": ["${authors}"],
   "contact": {},
-  "license": "MIT",
+  "license": "${license}",
   "icon": "assets/chestsearch/icon.png",
   "environment": "client",
   "entrypoints": {
@@ -25,7 +25,7 @@
   "custom": {
     "modmenu": {
       "links": {
-        "modmenu.modrinth": "https://modrinth.com/mod/chest-search-bar"
+        "modmenu.modrinth": "https://modrinth.com/mod/chestsearch"
       },
       "update_checker": true
     }

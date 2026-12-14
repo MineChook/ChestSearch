@@ -95,6 +95,9 @@ tasks {
             register("version", sc.properties["mod.version"])
             register("minecraft", sc.properties["mod.mc_compat"])
             register("loader", Regex("\\d+\\.\\d+").find(sc.properties["deps.fabric_loader"])!!.value)
+            register("description", sc.properties["mod.description"])
+            register("authors", sc.properties["mod.authors"])
+            register("license", sc.properties["mod.license"])
         }
 
         filesMatching("fabric.mod.json") { expand(props) }

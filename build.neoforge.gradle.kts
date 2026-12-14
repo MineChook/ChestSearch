@@ -86,6 +86,9 @@ tasks {
             register("name", sc.properties["mod.name"])
             register("version", sc.properties["mod.version"])
             register("minecraft", sc.properties["mod.mc_compat"])
+            register("description", sc.properties["mod.description"])
+            register("authors", sc.properties["mod.authors"])
+            register("license", sc.properties["mod.license"])
         }
 
         filesMatching("META-INF/neoforge.mods.toml") { expand(props) }

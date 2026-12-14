@@ -3,6 +3,9 @@ mod.id = "chestsearch"
 mod.name = "Chest Search"
 mod.group = "site.minechook"
 mod.version = "2.0.0"
+mod.description = "A mod that helps you search for items in chests!"
+mod.authors = "Lead: MineChook, Contributors: deanxbox"
+mod.license = "MIT"
 
 deps.fabric_loader = "0.20.1"
 loomx.loom_version = "1.19-SNAPSHOT"
@@ -64,5 +67,5 @@ deps.hotwire = "0.9.7.6-beta.2+mc26.1-26.4"
 
 [neoforge."26.4"]
 mod.mc_compat = "[26.4]"
-deps.neo_loader = "26.4.0.4-beta"
+deps.neo_loader = "26.4.0.31-beta"
 deps.midnightlib = "1.10.0+26.4-neoforge"
